@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tonight at the planetarium</title>
+<meta name="claude:search" content="An interactive planetarium and star map, like Stellarium in a browser. It shows the real night sky for a chosen city and date, and a lecturer's light arrow gives a guided tour of the Moon, planets, constellations and meteor showers that are up. Drag to look around, zoom in on Saturn's rings, search for stars, or run the night forward. Dark petrol night colours with a projector silhouette.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro loading">
+<main id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="ov" tabindex="0" role="application" aria-label="The night sky. Drag or use the arrow keys to look around, plus and minus to zoom, and click an object to learn about it."></canvas>
+</main>
+<svg id="projector" viewBox="0 0 420 560" aria-hidden="true"></svg>
+
+<header id="bar">
+  <button id="placeBtn" class="place" aria-expanded="false" aria-controls="placePop"><b id="placeName">Tonight</b><span id="placeDate">Change place or date</span></button>
+  <div id="find" class="free"><input id="q" type="search" placeholder="Find a star or planet" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Find a star, planet, constellation or galaxy"><ul id="hits" role="listbox" hidden></ul></div>
+  <nav class="free">
+    <button id="tourBtn">Tour</button>
+    <button id="viewBtn" aria-expanded="false" aria-controls="viewPop">View</button>
+    <button id="redBtn" aria-pressed="false" title="Dims everything to red, so your eyes stay used to the dark outside">Red light</button>
+  </nav>
+</header>
+
+<section id="intro">
+  <h1 id="headline">The sky tonight</h1>
+  <p id="sum">Warming up the projector.</p>
+  <div id="load" role="progressbar" aria-label="Loading the sky" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <div class="go"><button id="start" class="main" disabled>Start the tour</button><button id="roam" disabled>Explore on your own</button></div>
+  <p id="len" class="small"></p>
+</section>
+
+<section id="placePop" class="pop" hidden aria-label="Place and date">
+  <label for="city">Place</label><select id="city"></select>
+  <div class="two"><div><label for="lat">Latitude</label><input id="lat" type="number" min="-90" max="90" step="0.01" inputmode="decimal"></div><div><label for="lon">Longitude</label><input id="lon" type="number" min="-180" max="180" step="0.01" inputmode="decimal"></div></div>
+  <label for="date">Night of</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
+  <div class="go"><button id="setPlace" class="main">Show this sky</button><button id="nowBtn">Right now</button></div>
+  <p class="small" id="tzNote"></p>
+</section>
+
+<section id="viewPop" class="pop" hidden aria-label="What to show">
+  <div id="layers"></div>
+  <label for="dark">How dark is it where you are?</label>
+  <select id="dark"><option value="3">Desert or mountain</option><option value="2">Village</option><option value="1">Suburb</option><option value="0">City centre</option></select>
+  <details><summary>Where this comes from</summary><p class="small">Positions, phases, tilts and rise times are calculated in your browser with Astronomy Engine. Stars: HYG database (Hipparcos). Constellation figures: d3-celestial. Milky Way and Moon maps: NASA’s Goddard Scientific Visualization Studio. Cloud patterns on the planets and the skyline are illustrations. When zoomed out, the Moon and Sun are drawn larger than life.</p></details>
+</section>
+
+<aside id="card" hidden aria-live="polite"></aside>
+
+<section id="tour" hidden aria-label="Guided tour">
+  <div class="head"><h2 id="tTitle"></h2><button id="tEnd" class="quiet">End tour</button></div>
+  <div class="talk"><p id="tText"></p><figure id="tFig" hidden><canvas id="tScope" width="264" height="264"></canvas><figcaption>In a telescope</figcaption></figure></div>
+  <div id="tBar"></div>
+  <div class="ctl"><button id="tPrev">Back</button><button id="tPlay" class="main">Pause</button><button id="tNext">Next</button><button id="tVoice" class="quiet" aria-pressed="false">Read aloud</button></div>
+</section>
+
+<div id="face" class="free" role="group" aria-label="Look towards"><button data-az="0">N</button><button data-az="90">E</button><button data-az="180">S</button><button data-az="270">W</button><button data-az="dome">Whole dome</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+
+<footer id="dock" class="free">
+  <button id="run" aria-label="Let the night run" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5l11 7-11 7z"/><path class="s" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <div id="clock"><b id="time">–</b><span id="phase"></span></div>
+  <div id="strip"><div id="tint"></div><div id="moonbar"></div><div id="marks"></div><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time of night"><div id="hours"></div></div>
+</footer>
+<p id="toast" role="status" hidden></p>
+<script src="lib/astronomy.browser.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "planetarium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive planetarium with a guided tour of tonight's sky",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node test/tours.mjs && node test/browser.cjs",
+    "test:tours": "node test/tours.mjs",
+    "test:browser": "node test/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
