@@ -9,9 +9,15 @@
     "start": "python3 -m http.server 8000",
     "test": "node test/tours.mjs && node test/browser.cjs",
     "test:tours": "node test/tours.mjs",
-    "test:browser": "node test/browser.cjs"
+    "test:browser": "node test/browser.cjs",
+    "format": "prettier --write js"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 100
   }
 }

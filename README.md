@@ -38,6 +38,8 @@ npm run test:browser   # drives the page in Chromium
 
 The tour sweep takes a few minutes. To split it, run `node test/tours.mjs all 0 4` to `all 3 4` at the same time. To read one tour, run `node test/tours.mjs "New Delhi" 2026-12-22T13:00Z`.
 
+`npm run format` runs Prettier on `js/`.
+
 Only Chromium is covered. Safari, Firefox, real phones and the spoken narration have not been tested.
 
 ## Rebuild the data
