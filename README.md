@@ -47,6 +47,6 @@ pip install numpy pillow OpenEXR
 python tools/build_data.py
 ```
 
-## Credits
+## Licence
 
-See [NOTICE.md](NOTICE.md) for sources and licences. The star data is CC BY-SA 4.0, which applies if you share it.
+The code is under the [MIT License](LICENSE). The star, constellation, Milky Way and Moon files and the bundled library come from other people and keep their own terms, listed in [NOTICE.md](NOTICE.md). In particular, the star data is CC BY-SA 4.0, which applies if you share it.

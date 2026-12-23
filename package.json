@@ -2,6 +2,7 @@
   "name": "planetarium",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "An interactive planetarium with a guided tour of tonight's sky",
   "type": "module",
   "scripts": {
